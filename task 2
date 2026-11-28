@@ -1,0 +1,39 @@
+import requests
+
+def get_weather():
+   
+    API_KEY = "531ca2248d0f9043ce43d8416937f005"
+   
+   city = input("Введите название города (на английском, например: Moscow, London): ")
+   
+    # URL для запроса и параметры
+    url = "http://api.openweathermap.org/data/2.5/weather"
+    params = {
+        "q": city,
+        "appid": API_KEY,
+        "units": "metric",
+        "lang": "ru"     
+    }
+   
+    # Отправляем GET-запрос с параметрами
+    response = requests.get(url, params=params)
+   
+    # Проверяем успешность запроса
+    if response.status_code == 200:
+        data = response.json()
+       
+        # Извлекаем нужные данные из JSON
+        temperature = data["main"]["temp"]
+        weather_description = data["weather"][0]["description"]
+       
+        print(f"\nПогода в городе {city.capitalize()}:")
+        print(f"Температура: {temperature}°C")
+        print(f"Описание: {weather_description}")
+    elif response.status_code == 404:
+        print("Город не найден. Проверьте правильность написания.")
+    else:
+        print(f"Произошла ошибка. Код ответа: {response.status_code}")
+        print(response.text) # Выведет текст ошибки от сервера
+
+if __name__ == "__main__":
+    get_weather()

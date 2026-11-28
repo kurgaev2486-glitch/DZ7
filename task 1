@@ -1,0 +1,24 @@
+import requests
+
+def get_posts():
+    # URL публичного API
+    url = "https://jsonplaceholder.typicode.com/posts"
+   
+    # Отправляем GET-запрос
+    response = requests.get(url)
+   
+    # Проверяем, что запрос прошел успешно (код 200)
+    if response.status_code == 200:
+        # Преобразуем ответ в формат JSON (получаем список словарей)
+        posts = response.json()
+       
+        # Берем первые 5 постов (срез [:5])
+        for post in posts[:5]:
+            print(f"Заголовок: {post['title']}")
+            print(f"Текст: {post['body']}")
+            print("-" * 40) # Разделитель для красоты
+    else:
+        print(f"Ошибка при запросе: {response.status_code}")
+
+if __name__ == "__main__":
+    get_posts()
